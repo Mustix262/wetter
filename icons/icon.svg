@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Wetter</title>
+  <rect width="512" height="512" fill="#115a97"/>
+  <circle cx="312" cy="196" r="262" fill="#1865a4"/>
+  <circle cx="312" cy="196" r="190" fill="#2272b1"/>
+  <circle cx="312" cy="196" r="126" fill="#4a96ce"/>
+  <circle cx="312" cy="196" r="80" fill="#ffcb3d"/>
+  <path d="M0 356C90 322 160 330 250 346S420 330 512 292V512H0Z" fill="#3f7e90"/>
+  <path d="M0 404C100 366 210 384 300 402S440 396 512 372V512H0Z" fill="#4d9457"/>
+  <path d="M0 440C120 462 230 454 330 440S460 418 512 424V512H0Z" fill="#1d4a39"/>
+  <g transform="translate(72 300) scale(2.72)">
+    <path transform="translate(5 5)" d="M12 0C3 0 -3 -7 0 -15C2 -22 9 -25 16 -23C18 -36 32 -43 44 -37C52 -48 72 -46 77 -32C88 -34 99 -27 98 -14C98 -5 91 0 83 0Z" fill="#cfdce6"/>
+    <path d="M12 0C3 0 -3 -7 0 -15C2 -22 9 -25 16 -23C18 -36 32 -43 44 -37C52 -48 72 -46 77 -32C88 -34 99 -27 98 -14C98 -5 91 0 83 0Z" fill="#fff"/>
+  </g>
+</svg>
