@@ -85,14 +85,13 @@ export function createRadar(box, { onsource, onallow }) {
   function start() {
     if (!shown || shown.frames.length < 2) return;
     setIcon(play, 'pause', 'Anhalten');
-    if (index >= shown.frames.length - 1) showFrame(0);
+    const atEnd = () => index >= shown.frames.length - 1;
     const next = () => {
-      const last = index >= shown.frames.length - 1;
-      showFrame(last ? 0 : index + 1);
-      const end = index >= shown.frames.length - 1;
-      timer = setTimeout(next, end ? 1400 : shown.source === 'near' ? 170 : 420);
+      showFrame(atEnd() ? 0 : index + 1);
+      // Eine Sekunde zeigt zehn Minuten, so lässt sich die Uhrzeit mitlesen: in der Umgebung zwei Bilder, weltweit eins
+      timer = setTimeout(next, atEnd() ? 2500 : shown.source === 'near' ? 500 : 1000);
     };
-    timer = setTimeout(next, 250);
+    if (atEnd()) next(); else timer = setTimeout(next, 250);
   }
   function showFrame(i) {
     if (!shown) return;
