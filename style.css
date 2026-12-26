@@ -11,6 +11,9 @@
 
 :root {
   color-scheme: light dark;
+  /* Platz oben: In der installierten iPhone-App legt iOS unter Uhr und Akku noch einen Weichzeichner, der gut 35 pt
+     tiefer reicht. Der Inhalt beginnt erst danach. Ohne Statusleiste (Browser, Computer, Handy quer) bleibt es 0. */
+  --top: calc(env(safe-area-inset-top) + min(env(safe-area-inset-top), 22px));
   --page: #f4f7f9;
   --ink: #14222d;
   --soft: #4c5f6d;
@@ -100,7 +103,7 @@ a { color: var(--link); text-underline-offset: 0.15em; }
 .scene::before { content: ''; position: absolute; inset: -100vh 0 100%; background: var(--sky); }
 .sky, .fall { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .sky svg { display: block; }
-.head { position: relative; padding-top: calc(env(safe-area-inset-top) + 8px); padding-bottom: calc(154px * var(--land, 1)); min-height: 400px; }
+.head { position: relative; padding-top: calc(var(--top) + 8px); padding-bottom: calc(154px * var(--land, 1)); min-height: 400px; }
 
 .bar { display: flex; align-items: center; margin-right: -10px; }
 .places {
@@ -264,7 +267,7 @@ thead th { border: 0; color: var(--soft); }
 .radar.full .map { flex: 1; height: auto; }
 .mapframe { position: relative; }
 .radar.full .mapframe { flex: 1; display: flex; min-height: 0; }
-.radar.full .enlarge { top: calc(env(safe-area-inset-top) + 10px); }
+.radar.full .enlarge { top: calc(var(--top) + 10px); }
 @media (prefers-color-scheme: dark) {
   .map, .map.leaflet-container { background: #1a242c; }
   .basemap { filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.86); }
@@ -293,7 +296,7 @@ footer a { display: inline-block; }
 
 .finder { width: min(600px, 100%); max-width: none; height: 100dvh; max-height: none; margin: 0 auto; padding: 0 var(--gutter) env(safe-area-inset-bottom); border: 0; background: var(--page); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
 .finder::backdrop { background: rgb(8 18 28 / 0.6); }
-.finder-top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; margin-right: -8px; padding: calc(env(safe-area-inset-top) + 12px) 0 10px; background: var(--page); }
+.finder-top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; margin-right: -8px; padding: calc(var(--top) + 12px) 0 10px; background: var(--page); }
 .finder input { flex: 1; min-width: 0; height: 50px; padding: 0 16px; border: 2px solid var(--soft); border-radius: 10px; background: var(--field); font-size: 19px; appearance: none; -webkit-appearance: none; }
 .finder input:focus-visible { outline-offset: -2px; border-radius: 10px; }
 .finder input::placeholder { color: var(--soft); opacity: 1; }
@@ -315,7 +318,7 @@ footer a { display: inline-block; }
 
 /* ---------- Textseiten (datenschutz.html) ---------- */
 
-.text { max-width: 44rem; padding-block: calc(env(safe-area-inset-top) + 20px) 40px; }
+.text { max-width: 44rem; padding-block: calc(var(--top) + 20px) 40px; }
 .text h1 { margin: 18px 0 8px; font-size: 34px; font-weight: 600; line-height: 1.15; }
 .text h2 { margin: 28px 0 6px; }
 .text p + p, .text ul { margin-top: 10px; }

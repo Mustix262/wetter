@@ -5,7 +5,7 @@
  * Bei JEDER Änderung an der App VERSION erhöhen, sonst kommt sie auf den Handys nicht an.
  * Neue Dateien in FILES eintragen (test/offline.test.js prüft, ob eine fehlt).
  */
-const VERSION = 'wetter-v3';
+const VERSION = 'wetter-v4';
 const FILES = [
   './',
   './index.html',
